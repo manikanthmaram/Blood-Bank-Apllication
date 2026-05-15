@@ -23,10 +23,11 @@ import {
   Phone,
   Email,
   AccessTime,
-  Emergency,
+  Warning,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { bloodBanks, getNationalInventory, bloodGroupColors } from '../data/mockData';
 
 const Home = () => {
   const theme = useTheme();
@@ -45,37 +46,16 @@ const Home = () => {
     // Fetch dashboard stats (mock data for now)
     setStats({
       totalDonors: 15420,
-      activeBloodBanks: 234,
+      activeBloodBanks: bloodBanks.length,
       monthlyDonations: 892,
       bloodRequests: 156,
     });
 
-    // Mock inventory data
-    setInventory([
-      { bloodGroup: 'A+', units: 45, percentage: 75 },
-      { bloodGroup: 'A-', units: 12, percentage: 40 },
-      { bloodGroup: 'B+', units: 38, percentage: 63 },
-      { bloodGroup: 'B-', units: 8, percentage: 27 },
-      { bloodGroup: 'AB+', units: 22, percentage: 55 },
-      { bloodGroup: 'AB-', units: 5, percentage: 25 },
-      { bloodGroup: 'O+', units: 67, percentage: 84 },
-      { bloodGroup: 'O-', units: 15, percentage: 50 },
-    ]);
+    setInventory(getNationalInventory());
   }, []);
 
-  const getBloodGroupColor = (bloodGroup) => {
-    const colors = {
-      'A+': '#f44336',
-      'A-': '#9c27b0',
-      'B+': '#2196f3',
-      'B-': '#3f51b5',
-      'AB+': '#4caf50',
-      'AB-': '#ff9800',
-      'O+': '#ff5722',
-      'O-': '#795548',
-    };
-    return colors[bloodGroup] || '#666';
-  };
+  const getBloodGroupColor = (bloodGroup) =>
+    bloodGroupColors[bloodGroup] || '#666';
 
   const features = [
     {
@@ -226,7 +206,7 @@ const Home = () => {
         </Grid>
         <Grid item xs={12} sm={6} md={3}>
           <StatCard
-            icon={<Emergency />}
+            icon={<Warning />}
             title="Blood Requests"
             value={stats.bloodRequests}
             color="warning"

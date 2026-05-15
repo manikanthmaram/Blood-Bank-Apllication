@@ -143,7 +143,7 @@ export const AuthProvider = ({ children }) => {
           localStorage.removeItem('user');
         }
       } else {
-        dispatch({ type: AUTH_ACTIONS.LOAD_USER_FAILURE, payload: null });
+        dispatch({ type: AUTH_ACTIONS.LOAD_USER_SUCCESS, payload: null });
       }
     };
 
